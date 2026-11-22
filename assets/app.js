@@ -536,7 +536,7 @@ const cf = $("#contactForm");
 wireForm(cf, $("#formStatus"), $("#fSubmit"), () => ({
   name: clean(cf.elements["name"].value, 100), email: clean(cf.elements["email"].value, 254), message: clean(cf.elements["message"].value, 4000),
   _subject: "Diaspora Care — " + L.f_subject + " (" + LANG.toUpperCase() + ")", _replyto: clean(cf.elements["email"].value, 254)
-}), null, "f_ok", "f_submit");
+}), null, "f_ok", "f_submit", window.MAIL_API || "");
 const vf = $("#volForm");
 const checked = (name, useKey) => $$('input[name="'+name+'"]:checked', vf).map(i => useKey ? L[i.dataset.key] : i.value);
 wireForm(vf, $("#volStatus"), $("#vSubmit"), () => ({
@@ -545,7 +545,7 @@ wireForm(vf, $("#volStatus"), $("#vSubmit"), () => ({
   help: checked("ways", true).join("; "), time: checked("time", true).join(", "),
   message: clean(vf.elements["message"].value, 2000),
   _subject: "Diaspora Care — " + L.vf_subject + " (" + LANG.toUpperCase() + ")", _replyto: clean(vf.elements["email"].value, 254)
-}), () => checked("ways").length ? null : L.vf_pick, "vf_ok", "vf_submit");
+}), () => checked("ways").length ? null : L.vf_pick, "vf_ok", "vf_submit", window.MAIL_API || "");
 const ff = $("#fbForm");
 (() => { const ys = $("#fbYear"), ms = $("#fbMonth"), now = new Date().getFullYear();
   if(!ys || !ms) return;

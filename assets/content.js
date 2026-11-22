@@ -23,6 +23,7 @@ window.PHOTOS = { tereza: "", hanna: "", tana: "" };
 /* Формы пока идут через уже подтверждённый в FormSubmit ящик diasporacare22@gmail.com —
    он пересылает всю почту на info@dczs.cz. */
 window.FORM_ENDPOINT = "https://formsubmit.co/ajax/diasporacare22@gmail.com";
+window.MAIL_API = "https://script.google.com/macros/s/AKfycbw7UKs9Gitzp1C2LFtwI8li9_2rGfrTRw2n9JeezlHqLLRtzFKfxwwcZOZceaBiYcnj/exec";
 
 /* Отзывы с модерацией по e-mail (Google Apps Script). Сюда вставляется
    адрес веб-приложения вида https://script.google.com/macros/s/.../exec
