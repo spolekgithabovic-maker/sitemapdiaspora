@@ -1,5 +1,5 @@
 /* Diaspora Care z.s. — офлайн-режим. При изменении файлов сайта увеличьте номер версии. */
-const VERSION = "dc-v5-43";
+const VERSION = "dc-v5-44";
 const FILES = [
  "./",
  "./assets/app.js",

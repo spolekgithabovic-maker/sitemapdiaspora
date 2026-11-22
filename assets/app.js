@@ -504,7 +504,7 @@ function makeCaptcha(box){
   return { ok: () => inp.value.trim().toUpperCase() === code, renew: draw, focus: () => inp.focus() };
 }
 
-/* ---------- Формы → FormSubmit ---------- */
+/* ---------- Формы → Google Apps Script ---------- */
 const clean = (s, max) => String(s || "").replace(/[<>]/g, "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").trim().slice(0, max || 4000);
 function wireForm(form, statusEl, btn, build, check, okKey, submitKey, endpoint){
   if(!form) return;
@@ -523,7 +523,8 @@ function wireForm(form, statusEl, btn, build, check, okKey, submitKey, endpoint)
     if(Date.now() - opened < 3000){ setStatus("err", L.cap_wrong); if(cap) cap.renew(); return; }
     const span = $("span", btn); busy = true; btn.disabled = true; span.textContent = L.f_sending;
     try{
-      const res = await fetch(endpoint || window.FORM_ENDPOINT, {method:"POST", headers:{"Content-Type": endpoint ? "text/plain;charset=utf-8" : "application/json","Accept":"application/json"},
+      if(!endpoint) throw new Error("no endpoint");
+      const res = await fetch(endpoint, {method:"POST", headers:{"Content-Type":"text/plain;charset=utf-8","Accept":"application/json"},
         body: JSON.stringify(Object.assign(build(), {language:LANG.toUpperCase(), _template:"table", _captcha:"false", _honey:""}))});
       const data = await res.json().catch(() => ({}));
       if(res.ok && String(data.success) !== "false"){ setStatus("ok", L[okKey]); form.reset(); try{ window.dispatchEvent(new CustomEvent("dc:conv", {detail: okKey})); }catch(_){} }

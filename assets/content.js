@@ -19,15 +19,12 @@ window.ORG = {
    например "tereza.jpg". Пусто — показывается значок. */
 window.PHOTOS = { tereza: "", hanna: "", tana: "" };
 
-/* Адрес отправки форм (сервис FormSubmit → e-mail организации). */
-/* Формы пока идут через уже подтверждённый в FormSubmit ящик diasporacare22@gmail.com —
-   он пересылает всю почту на info@dczs.cz. */
-window.FORM_ENDPOINT = "https://formsubmit.co/ajax/diasporacare22@gmail.com";
+/* Адрес отправки контактной формы и формы волонтёров (Google Apps Script → e-mail организации). */
 window.MAIL_API = "https://script.google.com/macros/s/AKfycbw7UKs9Gitzp1C2LFtwI8li9_2rGfrTRw2n9JeezlHqLLRtzFKfxwwcZOZceaBiYcnj/exec";
 
 /* Отзывы с модерацией по e-mail (Google Apps Script). Сюда вставляется
    адрес веб-приложения вида https://script.google.com/macros/s/.../exec
-   Пусто — отзывы идут по почте через FormSubmit, публикуются вручную ниже. */
+   Пусто — форма отзывов не отправляется; одобренные отзывы можно добавить вручную ниже. */
 window.FEEDBACK_API = "https://script.google.com/macros/s/AKfycbyYVOdFTf41KACYgqDGE2FBGTbMgmFq7EwmDFzy6fwV-fIJ7wct72XOWQIvW5GfTXg/exec";
 
 /* Сбор пожертвований. Пока url пустой — показывается заметка,

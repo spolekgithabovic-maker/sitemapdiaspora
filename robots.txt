@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /README.txt
 Disallow: /404.html
 Sitemap: https://dczs.cz/sitemap.xml
