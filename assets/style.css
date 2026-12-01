@@ -623,3 +623,19 @@ fieldset.fb-when legend{font-size:.92rem; font-weight:700; color:var(--heading);
 .cc-more{background:none; border:0; padding:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit;}
 .cc-btns{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;}
 @media (max-width:480px){ .cc-btns .btn{flex:1 1 100%; justify-content:center;} }
+
+/* Кнопка «Пожертвовать» (Donio.cz) — справа вверху в шапке */
+.head-donate{display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 14px; border-radius:999px; text-decoration:none; font-weight:700; font-size:.9rem; white-space:nowrap; flex:none; color:#fff; background:linear-gradient(135deg,#E5484D,#C62F3B); box-shadow:0 8px 18px -10px rgba(198,47,59,.85); transition:transform .15s, box-shadow .15s;}
+.head-donate:hover{transform:translateY(-1px); box-shadow:0 10px 22px -10px rgba(198,47,59,.95);}
+.head-donate:focus-visible{outline:3px solid var(--blue-500); outline-offset:2px;}
+.head-donate svg{width:18px; height:18px; fill:currentColor; flex:none;}
+.head-donate svg{animation:donateBeat 2.4s ease-in-out 1.5s 3;}
+@keyframes donateBeat{0%,100%{transform:scale(1);} 10%{transform:scale(1.22);} 20%{transform:scale(1);} 30%{transform:scale(1.15);} 40%{transform:scale(1);}}
+@media(max-width:560px){.head-donate{height:38px; padding:0 11px;}}
+@media(max-width:899.98px){.head-donate{width:40px; padding:0; justify-content:center;} .head-donate span{display:none;}}
+@media(max-width:560px){.head-donate{width:38px;}}
+/* Когда всё меню помещается в строку — у кнопки остаётся только сердце (подпись во всплывающей подсказке) */
+@media(min-width:1100px){:root:not(.nav-collapsed) .head-donate{width:40px; padding:0; justify-content:center;} :root:not(.nav-collapsed) .head-donate span{display:none;}}
+@media(max-width:379.98px){.headbar{gap:4px; padding:8px 8px;} .langs a{padding:6px 4px; min-width:26px;}}
+@media (prefers-reduced-motion: reduce){.head-donate svg{animation:none;} .head-donate:hover{transform:none;}}
+@media print{.head-donate{display:none;}}
