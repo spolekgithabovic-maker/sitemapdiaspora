@@ -114,6 +114,10 @@
     var name = FORM_EVENTS[e.detail] || "form_submit";
     window.dcTrack(name, { form: e.detail });
     window.dcTrack("generate_lead", { form: name });
+    /* Google Ads: konverze "Ads tag – odeslání formuláře" (kontakt + dobrovolník, bez recenzí) */
+    if(name === "contact_form_submit" || name === "volunteer_form_submit"){
+      window.dcTrack("conversion", { send_to: "AW-18553787106/ouOCCNf7zM4dEOKlkY9F", value: 1.0, currency: "USD" });
+    }
   });
   document.addEventListener("click", function(e){
     var a = e.target.closest ? e.target.closest("a, button") : null;
